@@ -77,15 +77,23 @@ final class MovieQuizViewController: UIViewController {
     @IBOutlet weak var counterLabel: UILabel!
     
     @IBAction private func yesButtonClicked(_ sender: UIButton) {
+        sender.isEnabled = false
         let currentQuestion = questions[currentQuestionIndex]
         let givenAnswer = true
         showAnswerResult(isCorrect: givenAnswer == currentQuestion.correctAnswer)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            sender.isEnabled = true
+        }
     }
     
     @IBAction private func noButtonClicked(_ sender: UIButton) {
+        sender.isEnabled = false
         let currentQuestion = questions[currentQuestionIndex]
         let givenAnswer = false
         showAnswerResult(isCorrect: givenAnswer == currentQuestion.correctAnswer)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            sender.isEnabled = true
+        }
     }
     
     private var currentQuestionIndex = 0
